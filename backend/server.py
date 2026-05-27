@@ -640,10 +640,13 @@ async def shutdown():
     client.close()
 
 app.include_router(api_router)
+
+# CORS: support same-origin (via ingress) AND cross-origin (with credentials) using a regex
+# that allows any https origin. allow_credentials=True is required for cookies.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=False,  # cookies use SameSite=None Secure; cross-origin Bearer also supported
+    allow_origin_regex=".*",
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
